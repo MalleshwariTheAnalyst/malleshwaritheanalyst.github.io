@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kajana Durga Malleshwari – GitHub Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cyan:     #00d4ff;
+    --blue:     #0096c7;
+    --indigo:   #023e8a;
+    --navy:     #03071e;
+    --dark:     #0a0f1e;
+    --card:     #0d1b2a;
+    --border:   rgba(0,212,255,0.18);
+    --text:     #e8f4f8;
+    --muted:    #7ec8e3;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events:none; z-index:0;
+  }
+
+  .blob {
+    position:fixed; border-radius:50%; filter:blur(90px);
+    pointer-events:none; z-index:0; opacity:.3;
+  }
+  .blob-1 { width:520px; height:520px; background:#0096c7; top:-160px; left:-120px; animation: drift 14s ease-in-out infinite alternate; }
+  .blob-2 { width:400px; height:400px; background:#023e8a; bottom:-100px; right:-80px; animation: drift 18s ease-in-out infinite alternate-reverse; }
+  .blob-3 { width:260px; height:260px; background:#00b4d8; top:40%; left:55%; animation: drift 10s ease-in-out infinite alternate; }
+
+  @keyframes drift { from{transform:translate(0,0) scale(1)} to{transform:translate(30px,40px) scale(1.08)} }
+
+  .wrapper { position:relative; z-index:1; max-width:860px; margin:0 auto; padding:40px 24px 80px; }
+
+  .hero {
+    background: linear-gradient(135deg, rgba(0,212,255,0.10), rgba(2,62,138,0.12));
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 52px 48px 44px;
+    backdrop-filter: blur(12px);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp .7s ease both;
+  }
+  .hero::after {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue), var(--indigo));
+  }
+
+  .hero-tag {
+    display:inline-block;
+    font-family:'Fira Code', monospace;
+    font-size:12px; color:var(--cyan);
+    background:rgba(0,212,255,0.10);
+    border:1px solid rgba(0,212,255,0.25);
+    border-radius:20px; padding:4px 14px;
+    margin-bottom:18px; letter-spacing:.06em;
+  }
+
+  .hero h1 {
+    font-family:'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight:900; line-height:1.1;
+    background: linear-gradient(135deg, #ffffff 40%, var(--cyan));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:10px;
+  }
+
+  .hero-sub {
+    font-family:'Fira Code', monospace;
+    font-size:14px; color:var(--cyan);
+    margin-bottom:20px; opacity:.9;
+  }
+
+  .hero-desc {
+    font-size:15px; line-height:1.75; color:#b8d8e8;
+    max-width:580px; margin-bottom:28px;
+  }
+
+  .hero-badges { display:flex; flex-wrap:wrap; gap:10px; }
+  .badge {
+    display:flex; align-items:center; gap:7px;
+    background:rgba(0,212,255,0.07);
+    border:1px solid rgba(0,212,255,0.15);
+    border-radius:10px; padding:8px 16px;
+    font-size:13px; font-weight:500; color:#e8f4f8;
+    transition: border-color .2s, background .2s;
+  }
+  .badge:hover { border-color:var(--cyan); background:rgba(0,212,255,0.12); }
+  .badge span { font-size:16px; }
+
+  .code-card {
+    background:#060d18;
+    border:1px solid rgba(0,212,255,0.18);
+    border-radius:16px; overflow:hidden;
+    margin-bottom:28px;
+    animation: fadeUp .7s ease .1s both;
+  }
+  .code-header {
+    background:#0a1628; padding:12px 20px;
+    display:flex; align-items:center; gap:8px;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .dot { width:12px; height:12px; border-radius:50%; }
+  .dot-r{background:#ff5f57;} .dot-y{background:#febc2e;} .dot-g{background:#28c840;}
+  .code-filename { margin-left:auto; font-family:'Fira Code',monospace; font-size:12px; color:var(--muted); }
+  .code-body { padding:24px 28px; font-family:'Fira Code',monospace; font-size:13px; line-height:1.9; }
+  .c-kw  { color:#79b8ff; }
+  .c-fn  { color:#50fa7b; }
+  .c-str { color:#f1fa8c; }
+  .c-key { color:#00d4ff; }
+  .c-val { color:#bd93f9; }
+  .c-cm  { color:#5a7a8a; }
+  .c-br  { color:#79b8ff; }
+
+  .section-label {
+    font-family:'Fira Code', monospace;
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--cyan); margin-bottom:6px;
+  }
+  .section-title {
+    font-family:'Playfair Display', serif;
+    font-size:26px; font-weight:700; margin-bottom:20px; color:#fff;
+  }
+
+  .skills-section { margin-bottom:28px; animation: fadeUp .7s ease .2s both; }
+  .skills-group { margin-bottom:22px; }
+  .skills-group-title {
+    font-size:12px; font-weight:600; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--muted);
+    margin-bottom:12px; padding-left:2px;
+  }
+  .pills { display:flex; flex-wrap:wrap; gap:9px; }
+  .pill {
+    display:flex; align-items:center; gap:7px;
+    background: var(--card);
+    border:1px solid rgba(0,212,255,0.10);
+    border-radius:8px; padding:8px 14px;
+    font-size:13px; font-weight:500; color:#e8f4f8;
+    transition: all .2s; cursor: default;
+  }
+  .pill:hover { transform:translateY(-2px); border-color:var(--cyan); box-shadow:0 4px 20px rgba(0,212,255,0.15); }
+  .pill-icon { font-size:16px; }
+
+  .currently-section { margin-bottom:28px; animation: fadeUp .7s ease .3s both; }
+  .curr-grid { display:grid; gap:12px; }
+  .curr-row {
+    display:flex; align-items:flex-start; gap:16px;
+    background:var(--card); border:1px solid var(--border);
+    border-radius:12px; padding:16px 20px;
+    transition: border-color .2s, transform .2s;
+  }
+  .curr-row:hover { border-color:var(--cyan); transform:translateX(4px); }
+  .curr-icon { font-size:20px; flex-shrink:0; margin-top:1px; }
+  .curr-label { font-size:12px; font-weight:600; color:var(--cyan); letter-spacing:.05em; text-transform:uppercase; margin-bottom:4px; }
+  .curr-value { font-size:14px; color:#c8dde8; line-height:1.5; }
+
+  .edu-section { margin-bottom:28px; animation: fadeUp .7s ease .4s both; }
+  .edu-grid { display:grid; gap:12px; }
+  .edu-card {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:14px; padding:20px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+    transition: border-color .2s, transform .2s;
+  }
+  .edu-card:hover { border-color:var(--cyan); transform:translateY(-2px); }
+  .edu-left { display:flex; align-items:center; gap:14px; }
+  .edu-emoji { font-size:28px; }
+  .edu-degree { font-size:15px; font-weight:600; color:#fff; margin-bottom:3px; }
+  .edu-school { font-size:13px; color:var(--muted); }
+  .edu-right { text-align:right; }
+  .edu-score {
+    font-family:'Playfair Display', serif;
+    font-size:22px; font-weight:700;
+    background:linear-gradient(135deg, var(--cyan), var(--blue));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .edu-year { font-size:12px; color:var(--muted); margin-top:2px; }
+
+  .connect-section { animation: fadeUp .7s ease .5s both; }
+  .connect-grid { display:flex; flex-wrap:wrap; gap:12px; }
+  .connect-btn {
+    display:flex; align-items:center; gap:10px;
+    background:var(--card); border:1px solid var(--border);
+    border-radius:12px; padding:14px 22px;
+    font-size:14px; font-weight:500; color:#e8f4f8;
+    text-decoration:none;
+    transition: all .2s;
+  }
+  .connect-btn:hover { background:rgba(0,212,255,0.10); border-color:var(--cyan); transform:translateY(-2px); color:#fff; }
+  .connect-btn-icon { font-size:20px; }
+
+  .footer {
+    margin-top:48px; text-align:center;
+    font-family:'Fira Code', monospace;
+    font-size:13px; color:var(--muted);
+    padding-top:24px;
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+  .footer span { color:var(--cyan); }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .divider {
+    height:1px; background:linear-gradient(90deg, transparent, var(--border), transparent);
+    margin:32px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="wrapper">
+
+  <div class="hero">
+    <div class="hero-tag">👩‍💻 MalleshwariTheAnalyst · she/her</div>
+    <h1>Kajana Durga<br/>Malleshwari</h1>
+    <div class="hero-sub">// B.Tech AIML · Hyderabad, India 📍</div>
+    <p class="hero-desc">
+      Aspiring Data Analyst & Data Scientist passionate about transforming raw data into intelligent decisions.
+      Exploring AI Agents, Generative AI & LLMs — building real-world projects one commit at a time. 🚀
+    </p>
+    <div class="hero-badges">
+      <div class="badge"><span>📊</span> Data Analyst</div>
+      <div class="badge"><span>🤖</span> Data Scientist</div>
+      <div class="badge"><span>🧠</span> AI Engineer</div>
+      <div class="badge"><span>✨</span> Gen AI</div>
+      <div class="badge"><span>🔗</span> AI Agents</div>
+    </div>
+  </div>
+
+  <div class="code-card">
+    <div class="code-header">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <div class="code-filename">about_me.py</div>
+    </div>
+    <div class="code-body">
+      <span class="c-kw">class</span> <span class="c-fn">MalleshwariTheAnalyst</span><span class="c-br">:</span><br/>
+      &nbsp;&nbsp;<span class="c-kw">def</span> <span class="c-fn">_init_</span>(self)<span class="c-br">:</span><br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;self.<span class="c-key">name</span>      = <span class="c-str">"Kajana Durga Malleshwari"</span><br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;self.<span class="c-key">role</span>      = [<span class="c-str">"Data Analyst"</span>, <span class="c-str">"Data Scientist"</span>, <span class="c-str">"AI Engineer"</span>]<br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;self.<span class="c-key">education</span> = <span class="c-str">"B.Tech AIML @ Pallavi Engineering College (85%)"</span><br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;self.<span class="c-key">location</span>  = <span class="c-str">"Hyderabad, Telangana, India 📍"</span><br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;self.<span class="c-key">learning</span>  = [<span class="c-str">"Machine Learning"</span>, <span class="c-str">"LLMs"</span>, <span class="c-str">"Gen AI"</span>, <span class="c-str">"AI Agents"</span>]<br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;self.<span class="c-key">fun_fact</span>  = <span class="c-str">"If data is the new oil — I'm the refinery ⚡"</span><br/><br/>
+      &nbsp;&nbsp;<span class="c-kw">def</span> <span class="c-fn">say_hi</span>(self)<span class="c-br">:</span><br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="c-fn">print</span>(<span class="c-str">"Let's connect and build something amazing with data! 🚀"</span>)<br/><br/>
+      <span class="c-val">me</span> = <span class="c-fn">MalleshwariTheAnalyst</span>()<br/>
+      <span class="c-val">me</span>.<span class="c-fn">say_hi</span>()<br/>
+      <span class="c-cm"># Output: Let's connect and build something amazing with data! 🚀</span>
+    </div>
+  </div>
+
+  <div class="skills-section">
+    <div class="section-label">// tools of the trade</div>
+    <div class="section-title">🛠️ Skills & Technologies</div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">🐍 Languages & Querying</div>
+      <div class="pills">
+        <div class="pill"><span class="pill-icon">🐍</span> Python</div>
+        <div class="pill"><span class="pill-icon">🗄️</span> SQL</div>
+        <div class="pill"><span class="pill-icon">📊</span> R</div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">📊 Data Analysis & Visualization</div>
+      <div class="pills">
+        <div class="pill"><span class="pill-icon">🐼</span> Pandas</div>
+        <div class="pill"><span class="pill-icon">🔢</span> NumPy</div>
+        <div class="pill"><span class="pill-icon">📈</span> Matplotlib</div>
+        <div class="pill"><span class="pill-icon">🌊</span> Seaborn</div>
+        <div class="pill"><span class="pill-icon">📊</span> Power BI</div>
+        <div class="pill"><span class="pill-icon">🎨</span> Tableau</div>
+        <div class="pill"><span class="pill-icon">📋</span> Excel</div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">🤖 Machine Learning & AI</div>
+      <div class="pills">
+        <div class="pill"><span class="pill-icon">⚙️</span> Scikit-Learn</div>
+        <div class="pill"><span class="pill-icon">🔶</span> TensorFlow</div>
+        <div class="pill"><span class="pill-icon">🔴</span> Keras</div>
+        <div class="pill"><span class="pill-icon">👁️</span> OpenCV</div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">🧠 Generative AI & LLMs</div>
+      <div class="pills">
+        <div class="pill"><span class="pill-icon">🔗</span> LangChain</div>
+        <div class="pill"><span class="pill-icon">🤖</span> OpenAI API</div>
+        <div class="pill"><span class="pill-icon">🤗</span> HuggingFace</div>
+        <div class="pill"><span class="pill-icon">✍️</span> Prompt Engineering</div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">⚙️ Tools & Platforms</div>
+      <div class="pills">
+        <div class="pill"><span class="pill-icon">📓</span> Jupyter</div>
+        <div class="pill"><span class="pill-icon">☁️</span> Google Colab</div>
+        <div class="pill"><span class="pill-icon">💻</span> VS Code</div>
+        <div class="pill"><span class="pill-icon">🐙</span> GitHub</div>
+        <div class="pill"><span class="pill-icon">🗄️</span> MySQL</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="currently-section">
+    <div class="section-label">// right now</div>
+    <div class="section-title">📌 Currently</div>
+    <div class="curr-grid">
+      <div class="curr-row">
+        <div class="curr-icon">🔭</div>
+        <div>
+          <div class="curr-label">Working On</div>
+          <div class="curr-value">Data Analytics & AI Agent projects to build a strong portfolio</div>
+        </div>
+      </div>
+      <div class="curr-row">
+        <div class="curr-icon">🌱</div>
+        <div>
+          <div class="curr-label">Learning</div>
+          <div class="curr-value">Machine Learning · Deep Learning · LLMs · LangChain · Generative AI</div>
+        </div>
+      </div>
+      <div class="curr-row">
+        <div class="curr-icon">💛</div>
+        <div>
+          <div class="curr-label">Looking for Help With</div>
+          <div class="curr-value">Advanced ML techniques · Prompt Engineering · AI Pipelines</div>
+        </div>
+      </div>
+      <div class="curr-row">
+        <div class="curr-icon">💬</div>
+        <div>
+          <div class="curr-label">Ask Me About</div>
+          <div class="curr-value">Data Analytics · Data Science · AI basics · Generative AI</div>
+        </div>
+      </div>
+      <div class="curr-row">
+        <div class="curr-icon">⚡</div>
+        <div>
+          <div class="curr-label">Fun Fact</div>
+          <div class="curr-value">If data is the new oil — I'm training to be the refinery! 🚀</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="edu-section">
+    <div class="section-label">// academic journey</div>
+    <div class="section-title">🎓 Education</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-left">
+          <div class="edu-emoji">🎓</div>
+          <div>
+            <div class="edu-degree">B.Tech – AI & Machine Learning <em style="color:var(--cyan);font-size:12px">(Pursuing)</em></div>
+            <div class="edu-school">Pallavi Engineering College</div>
+          </div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-score">85%</div>
+          <div class="edu-year">Current</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-left">
+          <div class="edu-emoji">📘</div>
+          <div>
+            <div class="edu-degree">Intermediate – 12th Class</div>
+            <div class="edu-school">Sri Chaitanya College</div>
+          </div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-score">91%</div>
+          <div class="edu-year">2023</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-left">
+          <div class="edu-emoji">📗</div>
+          <div>
+            <div class="edu-degree">SSC – 10th Class</div>
+            <div class="edu-school">Stella Mary's High School</div>
+          </div>
+        </div>
+        <div class="edu-right">
+          <div class="edu-score">10 CGPA</div>
+          <div class="edu-year">2021</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="connect-section">
+    <div class="section-label">// let's talk</div>
+    <div class="section-title">🌐 Connect With Me</div>
+    <div class="connect-grid">
+      <a class="connect-btn" href="https://github.com/MalleshwariTheAnalyst">
+        <span class="connect-btn-icon">🐙</span> github.com/MalleshwariTheAnalyst
+      </a>
+      <a class="connect-btn" href="mailto:Kajanamalleshwari@gmail.com">
+        <span class="connect-btn-icon">📧</span> Kajanamalleshwari@gmail.com
+      </a>
+      <a class="connect-btn" href="https://linkedin.com/in/MalleshwariTheAnalyst">
+        <span class="connect-btn-icon">💼</span> LinkedIn – MalleshwariTheAnalyst
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>"Turning raw data into intelligent decisions — <span>one commit at a time.</span>" ✨</p>
+    <p style="margin-top:8px; font-size:11px;">⭐ If you find my work helpful, don't forget to star the repo!</p>
+  </div>
+
+</div>
+</body>
+</html>
